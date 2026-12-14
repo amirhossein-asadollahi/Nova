@@ -9,8 +9,8 @@ const AuthProvider = ({ children }) => {
   const initAuth = async () => {
     try {
       setIsLoading(true);
-      const response = await AuthService.getMe();
-      setUser(response.data.user);
+      const { data } = await AuthService.getMe();
+      setUser(data.data.user);
     } catch (err) {
       toast.error(`مشکلی در ورود پیش آمد${err}`);
       setUser(null);
@@ -21,15 +21,23 @@ const AuthProvider = ({ children }) => {
   useEffect(() => {
     initAuth();
   }, []);
-  const logout = () => {
-    return true;
+  const logout = async () => {
+    try {
+      setIsLoading(true);
+      await AuthService.logout();
+    } catch (err) {
+      toast.error(`مشکلی در خروج پیش آمد${err}`);
+    } finally {
+      setUser(null);
+      setIsLoading(false);
+    }
   };
 
   const refreshUser = async () => {
     initAuth();
   };
 
-  const values = { user, isLoading, refreshUser };
+  const values = { user, isLoading, refreshUser, logout };
   return <AuthContext.Provider value={values}>{children}</AuthContext.Provider>;
 };
 

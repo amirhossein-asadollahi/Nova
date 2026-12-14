@@ -1,14 +1,24 @@
-import { Heart, ShoppingCart, User, UserCheck } from "lucide-react";
+import { Heart, LogOut, ShoppingCart, User, UserCheck } from "lucide-react";
 import React, { useContext } from "react";
 import Badge from "../../../ui/Badge";
 import { useNavigate } from "react-router";
 import Button from "../../../common/Button";
 import AuthContext from "../../../../context/AuthContext";
+import { toast } from "sonner";
 
 const UsefullButtons = () => {
-  const { user, isLoading } = useContext(AuthContext);
-  console.log(user, isLoading);
+  const { user, isLoading, logout, refreshUser } = useContext(AuthContext);
   const navigate = useNavigate();
+  const handleLogout = async () => {
+    try {
+      await logout();
+    } catch (err) {
+      toast.error("مشکلی در خروج پیش آمده دوباره تلاش کنید");
+    } finally {
+      navigate("/login", { replace: true });
+      refreshUser();
+    }
+  };
   return (
     <div className="flex items-center justify-center gap-4 flex-1">
       <div className="relative">
@@ -36,10 +46,16 @@ const UsefullButtons = () => {
       {isLoading ? (
         <span>در حال بارگذاری</span>
       ) : user ? (
-        <UserCheck
-          className="w-8 h-8 hover:text-primary cursor-pointer"
-          onClick={() => navigate("/dashboard")}
-        />
+        <div className="flex items-center space-x-4">
+          <UserCheck
+            className="w-8 h-8 hover:text-primary cursor-pointer"
+            onClick={() => navigate("/dashboard")}
+          />
+          <LogOut
+            className="w-8 h-8 hover:text-red-600 cursor-pointer"
+            onClick={() => handleLogout()}
+          />
+        </div>
       ) : (
         <User
           className="w-8 h-8 hover:text-primary cursor-pointer"

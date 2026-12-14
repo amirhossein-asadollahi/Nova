@@ -36,7 +36,6 @@ export const useAuth = () => {
   const verifyOtpCode = async () => {
     if (!validate(verifyOtpSchema, { phone, otp })) return;
     const data = await authService.verifyOtp(phone, otp);
-    console.log(data);
     return data;
   };
 

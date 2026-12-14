@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router";
+import { createBrowserRouter, redirect } from "react-router";
 import MainLayout from "./Layouts/MainLayout";
 import DashboardLayout from "./Layouts/DashboardLayout";
 import Home from "./pages/Home/Home";
@@ -27,6 +27,8 @@ import Reports from "./pages/Admin/pages/Reports/Reports";
 import LoginLayout from "./Layouts/LoginLayout";
 import Login from "./pages/Login/Login";
 import ContactUs from "./pages/ContactUs/ContactUs";
+import * as AuthService from "./services/auth.service";
+import { toast } from "sonner";
 
 export const router = createBrowserRouter([
   {
@@ -52,7 +54,22 @@ export const router = createBrowserRouter([
     path: "dashboard",
     Component: DashboardLayout,
     children: [
-      { index: true, Component: Dashboard },
+      {
+        index: true,
+        loader: async () => {
+          try {
+            const { data } = await AuthService.getMe();
+            if (!data.data.user.roles.includes("ADMIN")) {
+              return redirect("/error");
+            }
+            return data.user;
+          } catch (err) {
+            toast.error(`مشکلی در ورود پیش آمد${err}`);
+            return redirect("/login");
+          }
+        },
+        Component: Dashboard,
+      },
       { path: "products", Component: DashboardProducts },
       { path: "add-product", Component: AddProduct },
       { path: "orders", Component: DashboardOrders },
