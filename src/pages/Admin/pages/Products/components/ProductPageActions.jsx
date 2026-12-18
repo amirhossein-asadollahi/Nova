@@ -1,11 +1,16 @@
 import { Plus } from "lucide-react";
 import React from "react";
+import { useNavigate } from "react-router";
 
 const ProductPageActions = () => {
+  const navigate = useNavigate();
   return (
     <div className="flex items-center justify-between my-8">
       <div className="flex items-center gap-4">
-        <button className="px-4 py-2 w-full text-white rounded-lg bg-primary hover:bg-primary-dark cursor-pointer flex items-center gap-2">
+        <button
+          onClick={() => navigate("/dashboard/add-product")}
+          className="px-4 py-2 w-full text-white rounded-lg bg-primary hover:bg-primary-dark cursor-pointer flex items-center gap-2"
+        >
           <Plus />
           <span>افزودن محصول جدید</span>
         </button>

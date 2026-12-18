@@ -15,7 +15,6 @@ const Login = () => {
     handleOtpChange,
     handleSubmit,
   } = useAuth();
-  // const [loginForm, setLoginForm] = useState(false);
   return (
     <div className="bg-bg-secondary p-12 min-h-screen">
       <div className="container max-w-5xl mx-auto bg-white rounded-lg border border-border">
